@@ -1,0 +1,2667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GameVerse | Next-Gen Gaming Universe</title>
+  <!-- Google Fonts: Orbitron & Rajdhani for futuristic gaming headings, Plus Jakarta Sans for clean UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & RESET
+       ========================================================================== */
+    :root {
+      --bg-void: #060812;
+      --bg-surface: rgba(17, 22, 46, 0.76);
+      --bg-surface-solid: #11162e;
+      --bg-card: rgba(20, 26, 54, 0.82);
+      --border-subtle: rgba(138, 152, 224, 0.16);
+      --border-glow: rgba(139, 92, 246, 0.55);
+
+      --primary: #8b5cf6;
+      --primary-deep: #6d28d9;
+      --primary-light: #c4b5fd;
+      --accent: #06b6d4;
+      --accent-bright: #22d3ee;
+      --accent-glow: rgba(6, 182, 212, 0.35);
+      --pink: #f43f5e;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+
+      --text-main: #f4f6ff;
+      --text-muted: #9aa4cc;
+      --text-dim: #68739e;
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       2. AMBIENT ANIMATED CYBER-GRID & FLOATING GLOW ORBS
+       ========================================================================== */
+    .ambient-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 14% 12%, rgba(139, 92, 246, 0.18), transparent 42%),
+        radial-gradient(circle at 86% 24%, rgba(6, 182, 212, 0.14), transparent 42%),
+        radial-gradient(circle at 50% 92%, rgba(244, 63, 94, 0.08), transparent 45%),
+        var(--bg-void);
+    }
+
+    .cyber-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(139, 92, 246, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(6, 182, 212, 0.05) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, black 35%, transparent 92%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, black 35%, transparent 92%);
+      animation: gridDrift 28s linear infinite;
+    }
+
+    @keyframes gridDrift {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(56px); }
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(95px);
+      opacity: 0.42;
+      animation: orbFloat 16s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 440px;
+      height: 440px;
+      background: var(--primary);
+      top: -130px;
+      left: -90px;
+    }
+
+    .orb-2 {
+      width: 380px;
+      height: 380px;
+      background: var(--accent);
+      top: 28%;
+      right: -110px;
+      animation-delay: -5s;
+    }
+
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, 45px) scale(1.12); }
+    }
+
+    /* ==========================================================================
+       3. TYPOGRAPHY & HEADINGS
+       ========================================================================== */
+    h1, h2, .logo {
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 0.03em;
+    }
+
+    h3 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.38rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .page-header {
+      margin-bottom: 28px;
+    }
+
+    .page-header h1 {
+      font-size: clamp(1.9rem, 4vw, 2.75rem);
+      font-weight: 800;
+      background: linear-gradient(120deg, #ffffff 20%, var(--primary-light) 65%, var(--accent-bright) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .page-header p {
+      color: var(--text-muted);
+      font-size: 1.04rem;
+      max-width: 720px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 48px 0 22px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(1.25rem, 2.5vw, 1.7rem);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-heading h2::before {
+      content: '';
+      width: 6px;
+      height: 24px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, var(--accent-bright), var(--primary));
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    /* ==========================================================================
+       4. STICKY FROSTED GLASS NAVIGATION HEADER
+       ========================================================================== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(8, 11, 26, 0.8);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 13px 5%;
+      transition: box-shadow 0.3s ease, background 0.3s ease;
+    }
+
+    header.scrolled {
+      background: rgba(6, 8, 20, 0.94);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .nav-container {
+      max-width: 1340px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      box-shadow: 0 0 18px rgba(139, 92, 246, 0.55);
+      transition: transform 0.35s var(--transition-smooth);
+    }
+
+    .logo:hover .logo-icon {
+      transform: rotate(-8deg) scale(1.08);
+    }
+
+    .logo span {
+      background: linear-gradient(90deg, var(--primary-light), var(--accent-bright));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    nav button {
+      position: relative;
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      padding: 8px 13px;
+      cursor: pointer;
+      border-radius: var(--radius-sm);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.25s var(--transition-smooth);
+    }
+
+    nav button:hover {
+      color: #fff;
+      background: rgba(139, 92, 246, 0.16);
+    }
+
+    nav button.active {
+      color: #fff;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.35), rgba(6, 182, 212, 0.22));
+      border-color: rgba(34, 211, 238, 0.45);
+      box-shadow: 0 0 16px rgba(139, 92, 246, 0.3);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .fav-nav-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      color: #fda4af;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .fav-nav-badge:hover {
+      background: rgba(244, 63, 94, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .gamer-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(20, 26, 54, 0.9);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent-bright);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .gamer-pill:hover {
+      border-color: var(--accent-bright);
+      box-shadow: 0 0 14px rgba(6, 182, 212, 0.28);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+      animation: pulseDot 2s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.25); }
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       5. MAIN CONTAINER & PAGE TRANSITIONS
+       ========================================================================== */
+    main {
+      max-width: 1340px;
+      margin: 28px auto 60px;
+      padding: 0 5%;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+      animation: pageEnter 0.45s var(--transition-smooth) forwards;
+    }
+
+    @keyframes pageEnter {
+      from { opacity: 0; transform: translateY(16px) scale(0.992); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ==========================================================================
+       6. INTERACTIVE HERO SPOTLIGHT CAROUSEL & STATS RIBBON
+       ========================================================================== */
+    .hero-spotlight {
+      position: relative;
+      min-height: 460px;
+      border-radius: var(--radius-lg);
+      padding: clamp(32px, 5vw, 64px) clamp(24px, 5vw, 56px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      border: 1px solid rgba(139, 92, 246, 0.4);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), inset 0 0 40px rgba(139, 92, 246, 0.16);
+      transition: background-image 0.6s ease;
+    }
+
+    .hero-bg-layer {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      z-index: 0;
+      transition: opacity 0.55s ease, transform 6s ease;
+      transform: scale(1.03);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(95deg, rgba(6, 8, 18, 0.96) 18%, rgba(10, 14, 34, 0.82) 55%, rgba(6, 8, 18, 0.35) 100%),
+        linear-gradient(0deg, rgba(6, 8, 18, 0.9) 0%, transparent 45%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(139, 92, 246, 0.25);
+      border: 1px solid rgba(196, 181, 253, 0.45);
+      color: var(--accent-bright);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(2rem, 4.8vw, 3.45rem);
+      font-weight: 900;
+      line-height: 1.12;
+      color: #fff;
+      margin-bottom: 14px;
+      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.65);
+    }
+
+    .hero-content h1 .highlight {
+      background: linear-gradient(90deg, var(--accent-bright), var(--primary-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-content p {
+      font-size: 1.05rem;
+      color: #cbd5f5;
+      margin-bottom: 24px;
+      max-width: 560px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .spotlight-tabs {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .spotlight-tab {
+      background: rgba(12, 16, 36, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-muted);
+      padding: 9px 15px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+    }
+
+    .spotlight-tab:hover {
+      color: #fff;
+      border-color: var(--primary-light);
+    }
+
+    .spotlight-tab.active {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.45), rgba(6, 182, 212, 0.3));
+      border-color: var(--accent-bright);
+      color: #fff;
+      box-shadow: 0 0 18px rgba(6, 182, 212, 0.3);
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .stat-box {
+      background: var(--bg-surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .stat-box:hover {
+      transform: translateY(-4px);
+      border-color: rgba(34, 211, 238, 0.45);
+    }
+
+    .stat-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(139, 92, 246, 0.18);
+      border: 1px solid rgba(139, 92, 246, 0.38);
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .stat-info strong {
+      display: block;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.18rem;
+      color: #fff;
+    }
+
+    .stat-info span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       7. BUTTONS (SHIMMER + GLOW)
+       ========================================================================== */
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-deep) 50%, var(--accent) 100%);
+      background-size: 200% auto;
+      color: #fff;
+      padding: 11px 20px;
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      overflow: hidden;
+      transition: all 0.35s var(--transition-smooth);
+      box-shadow: 0 6px 20px rgba(139, 92, 246, 0.35);
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.6s ease;
+    }
+
+    .btn:hover {
+      background-position: right center;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(6, 182, 212, 0.45);
+    }
+
+    .btn:hover::before {
+      left: 150%;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      box-shadow: none;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(139, 92, 246, 0.22);
+      border-color: var(--primary-light);
+      box-shadow: 0 8px 22px rgba(139, 92, 246, 0.25);
+    }
+
+    /* ==========================================================================
+       8. CARDS GRID & GAME ARTWORK CONTAINERS
+       ========================================================================== */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 24px;
+      margin-top: 20px;
+    }
+
+    .card {
+      position: relative;
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.35s var(--transition-smooth), box-shadow 0.35s var(--transition-smooth), border-color 0.35s ease;
+    }
+
+    .card.game {
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(34, 211, 238, 0.6);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 0 24px rgba(139, 92, 246, 0.3);
+    }
+
+    .card-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #0c1024;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: transform 0.55s var(--transition-smooth);
+    }
+
+    .card:hover .card-media img {
+      transform: scale(1.07);
+    }
+
+    .card-media::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(6, 8, 18, 0.15) 0%, transparent 45%, rgba(13, 17, 38, 0.94) 100%);
+      pointer-events: none;
+    }
+
+    .genre-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 2;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(8, 11, 26, 0.85);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(34, 211, 238, 0.38);
+      color: var(--accent-bright);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .rating-pill {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      z-index: 2;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(8, 11, 26, 0.85);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fbbf24;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .fav-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 3;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(8, 11, 26, 0.85);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #cbd5e1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.25s ease;
+    }
+
+    .fav-btn:hover {
+      transform: scale(1.14);
+      border-color: var(--pink);
+    }
+
+    .fav-btn.active {
+      background: rgba(244, 63, 94, 0.25);
+      border-color: var(--pink);
+      color: var(--pink);
+      box-shadow: 0 0 14px rgba(244, 63, 94, 0.5);
+    }
+
+    .card-content {
+      padding: 16px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .card h3 {
+      color: #fff;
+      line-height: 1.25;
+      transition: color 0.25s ease;
+    }
+
+    .card:hover h3 {
+      color: var(--accent-bright);
+    }
+
+    .platform-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .plat-chip {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .card-footer .btn {
+      flex: 1;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+    }
+
+    .info-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      color: var(--accent-bright);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-weight: 700;
+      transition: all 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .info-icon-btn:hover {
+      background: rgba(6, 182, 212, 0.2);
+      border-color: var(--accent-bright);
+    }
+
+    /* ==========================================================================
+       9. BROWSE TOOLBAR (SEARCH, SORT & GENRE PILLS)
+       ========================================================================== */
+    .browse-toolbar {
+      background: var(--bg-surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .search-wrapper {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .search-wrapper input {
+      width: 100%;
+      padding: 12px 16px 12px 42px;
+      margin: 0;
+      background: rgba(8, 11, 26, 0.88);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: #fff;
+      font-size: 0.94rem;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .sort-select {
+      width: auto;
+      min-width: 175px;
+      margin: 0;
+      padding: 12px 14px;
+      background: rgba(8, 11, 26, 0.88);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .pill-btn:hover {
+      color: #fff;
+      border-color: var(--primary-light);
+    }
+
+    .pill-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(139, 92, 246, 0.4);
+    }
+
+    .game-count {
+      color: var(--accent-bright);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    /* ==========================================================================
+       10. MODALS (QUICK-VIEW GAME MODAL & NEWS ARTICLE MODAL)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      background: rgba(4, 6, 15, 0.84);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-box {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #10152e;
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.75), 0 0 35px rgba(139, 92, 246, 0.35);
+      animation: modalSlideUp 0.32s var(--transition-smooth);
+    }
+
+    @keyframes modalSlideUp {
+      from { opacity: 0; transform: translateY(24px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 10;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(8, 11, 26, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.2s ease;
+    }
+
+    .modal-close:hover {
+      background: var(--pink);
+      border-color: var(--pink);
+    }
+
+    .modal-banner {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+    }
+
+    .modal-body {
+      padding: 24px 28px 28px;
+    }
+
+    /* ==========================================================================
+       11. FAQ ACCORDION, FORMS & GAMER PROFILE PASS
+       ========================================================================== */
+    input, textarea, select {
+      width: 100%;
+      padding: 13px 15px;
+      margin: 6px 0 14px;
+      background: rgba(8, 11, 26, 0.88);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--accent-bright);
+      box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.16);
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .support-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: #fff;
+      padding: 16px 18px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .faq-question:hover {
+      color: var(--accent-bright);
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 0 18px 16px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 12px;
+    }
+
+    .faq-item.open .faq-answer {
+      display: block;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .gamer-id-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      background: linear-gradient(145deg, rgba(25, 32, 68, 0.95), rgba(10, 13, 30, 0.98));
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 30px rgba(139, 92, 246, 0.25);
+      overflow: hidden;
+    }
+
+    .gamer-id-card::before {
+      content: 'GAMEVERSE PASS';
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: rgba(34, 211, 238, 0.6);
+    }
+
+    .avatar-selector {
+      display: flex;
+      gap: 10px;
+      margin: 8px 0 14px;
+      flex-wrap: wrap;
+    }
+
+    .avatar-option {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 2px solid var(--border-subtle);
+      font-size: 1.4rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .avatar-option.selected, .avatar-option:hover {
+      border-color: var(--accent-bright);
+      background: rgba(6, 182, 212, 0.18);
+      transform: scale(1.08);
+    }
+
+    .id-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .id-avatar-large {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: grid;
+      place-items: center;
+      font-size: 2.2rem;
+      box-shadow: 0 8px 24px rgba(139, 92, 246, 0.45);
+      flex-shrink: 0;
+    }
+
+    .price-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #34d399;
+      font-weight: 700;
+      font-size: 0.78rem;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+
+    /* ==========================================================================
+       12. TOAST NOTIFICATIONS, FOOTER & RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 4000;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: rgba(15, 20, 44, 0.96);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--accent-bright);
+      color: #fff;
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), 0 0 18px rgba(6, 182, 212, 0.25);
+      animation: toastIn 0.35s var(--transition-smooth) forwards;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateX(30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    footer {
+      background: rgba(8, 11, 26, 0.92);
+      border-top: 1px solid var(--border-subtle);
+      padding: 36px 5%;
+      text-align: center;
+      margin-top: 80px;
+    }
+
+    footer p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    @media (max-width: 920px) {
+      .profile-grid, .support-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .mobile-toggle {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        padding-top: 12px;
+        border-top: 1px solid var(--border-subtle);
+        margin-top: 10px;
+      }
+
+      nav.open {
+        display: flex;
+      }
+
+      nav button {
+        text-align: left;
+        padding: 12px 14px;
+      }
+
+      .nav-container {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Ambient Animated Cyber Background -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="cyber-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <!-- Sticky Frosted Glass Header -->
+  <header id="mainHeader">
+    <div class="nav-container">
+      <div class="logo" onclick="goTo('home')">
+        <div class="logo-icon">🎮</div>
+        Game<span>Verse</span>
+      </div>
+
+      <div class="nav-actions">
+        <button class="fav-nav-badge" onclick="openFavoritesView()" title="View Saved Favorites">
+          ❤️ <span id="navFavCount">0</span>
+        </button>
+        <div class="gamer-pill" onclick="goTo('profile')" title="View Gamer Profile">
+          <span class="status-dot"></span>
+          <span id="navGamerName">Guest Player</span>
+        </div>
+        <button class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle navigation" onclick="toggleMobileMenu()">☰</button>
+      </div>
+
+      <nav id="mainNav">
+        <button class="active" data-page="home" onclick="showPage('home', this)">Home</button>
+        <button data-page="store" onclick="showPage('store', this)">Store</button>
+        <button data-page="community" onclick="showPage('community', this)">Community</button>
+        <button data-page="news" onclick="showPage('news', this)">News</button>
+        <button data-page="browse" onclick="showPage('browse', this)">Games</button>
+        <button data-page="about" onclick="showPage('about', this)">About</button>
+        <button data-page="support" onclick="showPage('support', this)">Support</button>
+        <button data-page="profile" onclick="showPage('profile', this)">Profile</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         HOME PAGE
+         ====================================================================== -->
+    <section id="home" class="page active">
+      <div class="hero-spotlight" id="heroSpotlight">
+        <div class="hero-bg-layer" id="heroBgLayer"></div>
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+          <div class="hero-badge" id="heroBadge">⚡ Featured Spotlight • Season 2026</div>
+          <h1 id="heroTitle">ENTER THE <span class="highlight">GAMEVERSE</span></h1>
+          <p id="heroDesc">
+            Discover 30+ legendary games with verified official artwork, track your personal wishlist,
+            and connect with gamers around the globe.
+          </p>
+          <div class="hero-cta-group">
+            <button class="btn" id="heroPrimaryBtn" onclick="goTo('browse')">
+              EXPLORE 30+ GAMES →
+            </button>
+            <button class="btn btn-secondary" onclick="goTo('profile')">
+              CREATE GAMER PASS
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive Spotlight Switcher Tabs -->
+        <div class="spotlight-tabs" id="spotlightTabs"></div>
+      </div>
+
+      <!-- Live Quick Stats -->
+      <div class="stats-bar">
+        <div class="stat-box">
+          <div class="stat-icon">🕹️</div>
+          <div class="stat-info">
+            <strong>30 Titles</strong>
+            <span>Exact Official Artwork</span>
+          </div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-icon">🌐</div>
+          <div class="stat-info">
+            <strong>7 Genres</strong>
+            <span>Instant Filter & Sort</span>
+          </div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-icon">⚡</div>
+          <div class="stat-info">
+            <strong>Quick View</strong>
+            <span>Detailed Specs & Links</span>
+          </div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-icon">❤️</div>
+          <div class="stat-info">
+            <strong id="homeFavCount">0 Saved</strong>
+            <span>Synced Wishlist</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <h2>🔥 Trending Now in GameVerse</h2>
+        <button class="btn btn-secondary" onclick="goTo('browse')">Browse All 30 Games ↗</button>
+      </div>
+
+      <!-- Rendered dynamically from the verified game catalog -->
+      <div class="cards" id="featuredGamesGrid"></div>
+    </section>
+
+    <!-- ======================================================================
+         STORE PAGE
+         ====================================================================== -->
+    <section id="store" class="page">
+      <div class="page-header">
+        <h1>🛒 GameVerse Store</h1>
+        <p>Curated digital collections, free-to-play hits, and pro-grade gaming hardware.</p>
+      </div>
+
+      <div class="filter-pills" id="storeFilters" style="margin-bottom: 18px;">
+        <button class="pill-btn active" onclick="filterStore('all', this)">All Collections</button>
+        <button class="pill-btn" onclick="filterStore('free', this)">Free-to-Play Bundles</button>
+        <button class="pill-btn" onclick="filterStore('aaa', this)">AAA Blockbusters</button>
+        <button class="pill-btn" onclick="filterStore('gear', this)">Pro Hardware</button>
+      </div>
+
+      <div class="cards" id="storeGrid">
+        <div class="card store-item" data-cat="free">
+          <div class="card-media">
+            <span class="genre-tag">Competitive FPS</span>
+            <img src="https://cdn.akamai.steamstatic.com/steam/apps/730/header.jpg" alt="Tactical Shooter Pack" />
+          </div>
+          <div class="card-content">
+            <span class="price-badge">FREE TO PLAY</span>
+            <h3>Esports Tactical Starter</h3>
+            <p>Jump straight into Counter-Strike 2, Valorant, Overwatch 2, and Marvel Rivals with verified official links.</p>
+            <div class="card-footer">
+              <button class="btn" onclick="jumpToGenre('shooter')">View Shooters →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card store-item" data-cat="aaa">
+          <div class="card-media">
+            <span class="genre-tag">GOTY Collection</span>
+            <img src="https://cdn.akamai.steamstatic.com/steam/apps/1245620/header.jpg" alt="Action RPG Collection" />
+          </div>
+          <div class="card-content">
+            <span class="price-badge">EDITOR'S CHOICE</span>
+            <h3>Legendary RPG Anthology</h3>
+            <p>Experience Elden Ring, Baldur's Gate 3, Cyberpunk 2077, and Genshin Impact in one curated hub.</p>
+            <div class="card-footer">
+              <button class="btn" onclick="jumpToGenre('rpg')">View RPGs →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card store-item" data-cat="free">
+          <div class="card-media">
+            <span class="genre-tag">Battle Royale</span>
+            <img src="https://cdn.akamai.steamstatic.com/steam/apps/1172470/header.jpg" alt="Battle Royale Pass" />
+          </div>
+          <div class="card-content">
+            <span class="price-badge">SEASON PASS</span>
+            <h3>Battle Royale Legends</h3>
+            <p>Drop into Fortnite, Apex Legends, Call of Duty: Warzone, and PUBG: Battlegrounds.</p>
+            <div class="card-footer">
+              <button class="btn" onclick="jumpToGenre('battle-royale')">View Battle Royales →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card store-item" data-cat="gear">
+          <div class="card-media">
+            <span class="genre-tag">Pro Hardware</span>
+            <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=800" alt="Gaming equipment" />
+          </div>
+          <div class="card-content">
+            <span class="price-badge">LIMITED DROP</span>
+            <h3>GameVerse Pro Gear</h3>
+            <p>Ultra-low latency wireless headsets, Hall-effect controllers, and 240Hz OLED displays.</p>
+            <div class="card-footer">
+              <button class="btn" onclick="showToast('🔔 Hardware restock alerts enabled!')">Notify Me</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         COMMUNITY PAGE
+         ====================================================================== -->
+    <section id="community" class="page">
+      <div class="page-header">
+        <h1>👥 Gaming Community</h1>
+        <p>Meet gamers, join active LFG lobbies, and compete in weekly GameVerse tournaments.</p>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <div class="card-content">
+            <span class="price-badge">1,480 ONLINE NOW</span>
+            <h3>💬 Live Global Chat Rooms</h3>
+            <p>Discuss patch notes, share highlight clips, and find duo partners across FPS, RPG, and Sandbox channels.</p>
+            <div class="card-footer">
+              <button class="btn" onclick="showToast('💬 Joined GameVerse Global Lobby #1!')">Join Chat Lobby</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-content">
+            <span class="price-badge">ACTIVE SQUADS</span>
+            <h3>🎮 LFG Squad Finder</h3>
+            <p>Filter teammates by mic preference, rank tier, and time zone for Valorant, Apex Legends, and Helldivers 2.</p>
+            <div class="card-footer">
+              <button class="btn" onclick="showToast('🎮 Searching for active squads near you...')">Find a Squad</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-content">
+            <span class="price-badge">SATURDAY 18:00 UTC</span>
+            <h3>🏆 Weekend Championship Cup</h3>
+            <p>Open community brackets for Rocket League 3v3, Fortnite Zero Build, and Counter-Strike 2 Wingman.</p>
+            <div class="card-footer">
+              <button class="btn" onclick="showToast('🏆 Registered for the Weekend Championship Cup!')">Register Team</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         NEWS PAGE (WITH FULL ARTICLE READER MODAL)
+         ====================================================================== -->
+    <section id="news" class="page">
+      <div class="page-header">
+        <h1>📰 Gaming News</h1>
+        <p>Editorial coverage, major season updates, and esports tournament highlights.</p>
+      </div>
+
+      <div class="cards" id="newsGrid"></div>
+    </section>
+
+    <!-- ======================================================================
+         BROWSE GAMES PAGE (ALL 30 GAMES WITH EXACT ARTWORK + MODAL + FILTERS)
+         ====================================================================== -->
+    <section id="browse" class="page">
+      <div class="page-header">
+        <h1>🎮 Browse Popular Games</h1>
+        <p>Explore all 30 titles with accurate game artwork, quick-view details, favorites, and official links.</p>
+      </div>
+
+      <div class="browse-toolbar">
+        <div class="search-row">
+          <div class="search-wrapper">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="search" placeholder="Search 30 games by title, genre, or platform..." oninput="renderGamesGrid()" aria-label="Search games" />
+          </div>
+          <select id="sortSelect" class="sort-select" onchange="renderGamesGrid()" aria-label="Sort games">
+            <option value="featured">Sort: Featured</option>
+            <option value="az">Sort: A → Z</option>
+            <option value="za">Sort: Z → A</option>
+            <option value="rating">Sort: Highest Rated</option>
+            <option value="favorites">Sort: Favorites First</option>
+          </select>
+          <p id="gameCount" class="game-count">30 games available</p>
+        </div>
+
+        <div class="filter-pills" id="genreFilters">
+          <button class="pill-btn active" data-genre="all" onclick="setGenreFilter('all', this)">All Games (30)</button>
+          <button class="pill-btn" data-genre="battle-royale" onclick="setGenreFilter('battle-royale', this)">Battle Royale</button>
+          <button class="pill-btn" data-genre="shooter" onclick="setGenreFilter('shooter', this)">Shooters</button>
+          <button class="pill-btn" data-genre="rpg" onclick="setGenreFilter('rpg', this)">RPG & Action</button>
+          <button class="pill-btn" data-genre="open-world" onclick="setGenreFilter('open-world', this)">Open World</button>
+          <button class="pill-btn" data-genre="sandbox" onclick="setGenreFilter('sandbox', this)">Sandbox & Sim</button>
+          <button class="pill-btn" data-genre="sports-party" onclick="setGenreFilter('sports-party', this)">Sports, MOBA & Party</button>
+          <button class="pill-btn" data-genre="favorites" onclick="setGenreFilter('favorites', this)">❤️ Favorites</button>
+        </div>
+      </div>
+
+      <div class="cards" id="gameList"></div>
+    </section>
+
+    <!-- ======================================================================
+         ABOUT PAGE
+         ====================================================================== -->
+    <section id="about" class="page">
+      <div class="hero-spotlight" style="min-height: 380px;">
+        <div class="hero-bg-layer" style="background-image: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1400');"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <div class="hero-badge">🌌 About Our Platform</div>
+          <h1>About <span class="highlight">GameVerse</span></h1>
+          <p>
+            GameVerse is a next-generation gaming destination built for players who love competitive esports,
+            immersive RPG worlds, and creative sandboxes.
+          </p>
+          <p>
+            Every game in our 30-title catalog connects directly to its official publisher portal so you can jump into the action safely and fast.
+          </p>
+          <h2 style="color: var(--accent-bright); margin-top: 12px; font-size: 1.25rem;">PLAY. CONNECT. EXPLORE.</h2>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SUPPORT PAGE (FAQ ACCORDION + CONTACT TICKET)
+         ====================================================================== -->
+    <section id="support" class="page">
+      <div class="page-header">
+        <h1>💬 Support Centre</h1>
+        <p>Browse instant answers to common questions or send a message to the GameVerse support team.</p>
+      </div>
+
+      <div class="support-grid">
+        <div>
+          <h3 style="margin-bottom: 14px; color: var(--accent-bright);">Frequently Asked Questions</h3>
+          <div class="faq-item open">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              <span>Are all game links on GameVerse official?</span>
+              <span>▾</span>
+            </button>
+            <div class="faq-answer">
+              Yes! Every single title in GameVerse links directly to its official publisher website or verified Steam store page.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              <span>How does my Favorites wishlist save my games?</span>
+              <span>▾</span>
+            </button>
+            <div class="faq-answer">
+              Clicking the heart icon (♡) on any game card saves it automatically to your browser storage and syncs it to your Gamer Pass profile.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              <span>How do I join a GameVerse tournament?</span>
+              <span>▾</span>
+            </button>
+            <div class="faq-answer">
+              Visit the Community tab and click "Register Team" on the Weekend Championship Cup card to reserve a bracket slot.
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-content">
+            <h3>Submit a Support Ticket</h3>
+            <form onsubmit="sendMessage(event)">
+              <input type="text" placeholder="Your gamer tag or name" required />
+              <input type="email" placeholder="Your email address" required />
+              <textarea placeholder="Describe how we can help you..." required></textarea>
+              <button class="btn" type="submit">Send Message →</button>
+            </form>
+            <p id="supportMessage" style="color: var(--emerald); font-weight: 600; margin-top: 12px;"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PROFILE PAGE (CUSTOMIZABLE GAMER PASS)
+         ====================================================================== -->
+    <section id="profile" class="page">
+      <div class="page-header">
+        <h1>👤 My Gamer Profile</h1>
+        <p>Customize your GameVerse Gamer Pass, set your bio, and view your saved game wishlist.</p>
+      </div>
+
+      <div class="profile-grid">
+        <div class="card">
+          <div class="card-content">
+            <h3>Customize Gamer Pass</h3>
+            <label style="font-size: 0.85rem; color: var(--text-muted);">Choose Avatar Emblem</label>
+            <div class="avatar-selector" id="avatarSelector">
+              <div class="avatar-option selected" data-avatar="🎮" onclick="selectAvatar('🎮', this)">🎮</div>
+              <div class="avatar-option" data-avatar="👾" onclick="selectAvatar('👾', this)">👾</div>
+              <div class="avatar-option" data-avatar="🦊" onclick="selectAvatar('🦊', this)">🦊</div>
+              <div class="avatar-option" data-avatar="🐉" onclick="selectAvatar('🐉', this)">🐉</div>
+              <div class="avatar-option" data-avatar="⚡" onclick="selectAvatar('⚡', this)">⚡</div>
+              <div class="avatar-option" data-avatar="🛡️" onclick="selectAvatar('🛡️', this)">🛡️</div>
+            </div>
+
+            <label for="username" style="font-size: 0.85rem; color: var(--text-muted);">Gamer Tag</label>
+            <input type="text" id="username" placeholder="Enter your gamer name" />
+
+            <label for="favGenreSelect" style="font-size: 0.85rem; color: var(--text-muted);">Favorite Genre</label>
+            <select id="favGenreSelect">
+              <option value="Battle Royale & Shooters">Battle Royale & Shooters</option>
+              <option value="Open World & RPG">Open World & RPG</option>
+              <option value="Sandbox & Creative">Sandbox & Creative</option>
+              <option value="Competitive Esports & MOBA">Competitive Esports & MOBA</option>
+            </select>
+
+            <label for="gamerBio" style="font-size: 0.85rem; color: var(--text-muted);">Player Bio / Motto</label>
+            <input type="text" id="gamerBio" placeholder="e.g., Grinding ranked & exploring open worlds" />
+
+            <button class="btn" onclick="saveProfile()" style="width: 100%; margin-top: 6px;">
+              SAVE GAMER PROFILE
+            </button>
+            <p id="profileMessage" style="color: var(--accent-bright); font-weight: 600; margin-top: 12px;"></p>
+          </div>
+        </div>
+
+        <div class="gamer-id-card">
+          <div class="id-header">
+            <div class="id-avatar-large" id="cardAvatar">🎮</div>
+            <div>
+              <h2 id="cardUsername" style="font-size: 1.5rem; color: #fff; margin-bottom: 4px;">Guest Player</h2>
+              <span id="cardPlaystyle" style="color: var(--accent-bright); font-size: 0.88rem; font-weight: 600; display: block;">Battle Royale & Shooters</span>
+              <span id="cardBio" style="color: var(--text-muted); font-size: 0.82rem; font-style: italic;">Ready for the next match.</span>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px;">
+            <div style="background: rgba(255,255,255,0.04); padding: 12px; border-radius: 12px;">
+              <span style="font-size: 0.75rem; color: var(--text-muted); display: block;">MEMBER RANK</span>
+              <strong style="color: var(--primary-light); font-family: 'Orbitron', sans-serif;">VANGUARD</strong>
+            </div>
+            <div style="background: rgba(255,255,255,0.04); padding: 12px; border-radius: 12px;">
+              <span style="font-size: 0.75rem; color: var(--text-muted); display: block;">SAVED TITLES</span>
+              <strong id="cardFavCount" style="color: var(--emerald); font-family: 'Orbitron', sans-serif;">0 GAMES</strong>
+            </div>
+          </div>
+
+          <div>
+            <span style="font-size: 0.8rem; color: var(--text-muted); display: block; margin-bottom: 8px;">❤️ YOUR FAVORITE GAMES</span>
+            <div id="profileFavList" style="display: flex; flex-wrap: wrap; gap: 8px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p style="font-family: 'Orbitron', sans-serif; color: #fff; font-weight: 700;">🎮 GameVerse | Play. Connect. Explore.</p>
+    <p>© 2026 GameVerse. All rights reserved.</p>
+  </footer>
+
+  <!-- Quick-View Game Details Modal -->
+  <div class="modal-backdrop" id="gameModal" onclick="closeModalOnBackdrop(event, 'gameModal')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('gameModal')" aria-label="Close modal">✕</button>
+      <img id="modalGameImg" class="modal-banner" src="" alt="" />
+      <div class="modal-body">
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px;">
+          <span id="modalGameGenre" class="price-badge" style="margin: 0;">Genre</span>
+          <span id="modalGameRating" style="color: #fbbf24; font-weight: 700; font-size: 0.85rem;">★ 4.9</span>
+        </div>
+        <h2 id="modalGameTitle" style="font-size: 1.65rem; color: #fff; margin-bottom: 10px;">Game Title</h2>
+        <div id="modalGamePlatforms" class="platform-tags" style="margin-bottom: 14px;"></div>
+        <p id="modalGameDesc" style="color: #cbd5f5; font-size: 0.96rem; margin-bottom: 22px;"></p>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <a id="modalGameLink" class="btn" href="#" target="_blank" rel="noopener noreferrer" style="flex: 1;">
+            Open Official Game Page ↗
+          </a>
+          <button id="modalFavBtn" class="btn btn-secondary" onclick="">
+            ♡ Save to Favorites
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- News Article Reader Modal -->
+  <div class="modal-backdrop" id="newsModal" onclick="closeModalOnBackdrop(event, 'newsModal')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('newsModal')" aria-label="Close article">✕</button>
+      <img id="modalNewsImg" class="modal-banner" src="" alt="" />
+      <div class="modal-body">
+        <span id="modalNewsTag" class="price-badge">Esports</span>
+        <h2 id="modalNewsTitle" style="font-size: 1.5rem; color: #fff; margin-bottom: 12px;">News Title</h2>
+        <p id="modalNewsDate" style="font-size: 0.82rem; color: var(--accent-bright); margin-bottom: 14px;"></p>
+        <p id="modalNewsBody" style="color: #cbd5f5; font-size: 0.96rem; line-height: 1.75;"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    /* ==========================================================================
+       1. BESPOKE SVG COVER ART GENERATOR (ZERO BROKEN IMAGES FOR NON-STEAM GAMES)
+       Generates high-detail, game-themed vector cover banners for titles that
+       don't host hotlink-friendly Steam CDN headers.
+       ========================================================================== */
+    function createBespokeGameArt({ title, subtitle, c1, c2, c3, emblem }) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+          <defs>
+            <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${c1}" />
+              <stop offset="55%" stop-color="${c2}" />
+              <stop offset="100%" stop-color="${c3}" />
+            </linearGradient>
+            <radialGradient id="glow" cx="75%" cy="30%" r="55%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+            </radialGradient>
+            <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="800" height="450" fill="url(#bg)" />
+          <rect width="800" height="450" fill="url(#grid)" />
+          <rect width="800" height="450" fill="url(#glow)" />
+          <polygon points="520,0 800,0 800,450 380,450" fill="#000000" fill-opacity="0.24" />
+          <circle cx="640" cy="210" r="135" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2" />
+          <text x="640" y="242" font-size="115" text-anchor="middle" fill="#ffffff">${emblem}</text>
+          <rect x="48" y="132" width="64" height="6" rx="3" fill="#ffffff" fill-opacity="0.85" />
+          <text x="48" y="205" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="46" fill="#ffffff" letter-spacing="1">${title.toUpperCase()}</text>
+          <text x="48" y="252" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#ffffff" fill-opacity="0.88" letter-spacing="3">${subtitle.toUpperCase()}</text>
+        </svg>
+      `;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg.trim());
+    }
+
+    /* ==========================================================================
+       2. VERIFIED 30-GAME CATALOG WITH ACCURATE GAME-SPECIFIC ARTWORK
+       ========================================================================== */
+    const GAMES_CATALOG = [
+      {
+        id: 'fortnite',
+        name: 'Fortnite',
+        genre: 'battle-royale',
+        genreLabel: 'Battle Royale',
+        rating: '4.8',
+        platforms: ['PC', 'PS5', 'Xbox', 'Switch', 'Mobile'],
+        featured: true,
+        desc: 'Drop onto the Island, build cover on the fly, or play Zero Build and Creator experiences to be the last player standing.',
+        url: 'https://www.fortnite.com/',
+        image: 'https://cdn2.unrealengine.com/14br-consoles-1920x1080-wlogo-1920x1080-432974386.jpg',
+        fallbackImage: 'https://upload.wikimedia.org/wikipedia/en/a/ae/Fortnite_Save_The_World.jpg'
+      },
+      {
+        id: 'roblox',
+        name: 'Roblox',
+        genre: 'sandbox',
+        genreLabel: 'Creative / Social',
+        rating: '4.7',
+        platforms: ['PC', 'Xbox', 'PS5', 'iOS', 'Android'],
+        featured: false,
+        desc: 'Explore millions of immersive user-generated 3D worlds, obbies, tycoons, and social experiences with friends.',
+        url: 'https://www.roblox.com/',
+        image: createBespokeGameArt({
+          title: 'Roblox',
+          subtitle: 'Imagine • Create • Play Together',
+          c1: '#111827', c2: '#dc2626', c3: '#1e293b',
+          emblem: '🟥'
+        })
+      },
+      {
+        id: 'gtav',
+        name: 'Grand Theft Auto V',
+        genre: 'open-world',
+        genreLabel: 'Open World',
+        rating: '4.9',
+        platforms: ['PC', 'PS5', 'Xbox Series X|S'],
+        featured: true,
+        desc: 'Experience Rockstar Games’ critically acclaimed open-world blockbuster set across sun-soaked Los Santos and Blaine County.',
+        url: 'https://store.steampowered.com/app/271590/',
+        image: 'https://cdn.akamai.steamstatic.com/steam/apps/271590/header.jpg'
+      },
+      {
+        id: 'minecraft',
+        name: 'Minecraft',
+        genre: 'sandbox',
+        genreLabel: 'Sandbox',
+        rating: '4.9',
+        platforms: ['PC', 'PS5', 'Xbox', 'Switch', 'Mobile'],
+        featured: true,
+        desc: 'Mine resources, craft tools, survive the night, and build limitless block worlds in Creative or Survival mode.',
+        url: 'https://www.minecraft.net/',
+        image: 'https://upload.wikimedia.org/wikipedia/en/5/51/Minecraft_cover.png',
+        fallbackImage: 'https://upload.wikimedia.org/wikipedia/en/b/b6/Minecraft_2024_cover_art.png'
+      },
+      {
+        id: 'warzone',
+        name: 'Call of Duty: Warzone',
+        genre: 'battle-royale',
+        genreLabel: 'Battle Royale',
+        rating: '4.6',
+        platforms: ['PC', 'PS5', 'Xbox Series X|S'],
+        featured: false,
+        desc: 'Squad up for high-intensity, large-scale battle royale and Resurgence combat with custom loadouts.',
+        url: 'https://www.callofduty.com/warzone',
+        image: 'https://cdn.akamai.steamstatic.com/steam/apps/1962663/header.jpg'
+      },
+      {
+        id: 'cs2',
+        name: 'Counter-Strike 2',
+        genre: 'shooter',
+        genreLabel: 'Competitive Shooter',
+        rating: '4.8',
+        platforms: ['PC', 'SteamOS'],
+        featured: true,
+        desc: 'The premier tactical 5v5 first-person shooter built on Source 2 with responsive smokes and premier competitive matchmaking.',
+        url: 'https://store.steampowered.com/app/730/',
+        image: 'https://cdn.akamai.steamstatic.com/steam/apps/730/header.jpg'
+      },
+      {
+        id: 'apex',
+        name: 'Apex Legends',
+        genre: 'battle-royale',
+        genreLabel: 'Hero Shooter',
+        rating: '4.7',
+        platforms: ['PC', 'PS5', 'Xbox', 'Switch'],
+        featured: false,
+        desc: 'Master an ever-growing roster of legendary characters with powerful abilities in fast-paced squad battle royale.',
+        url: 'https://www.ea.com/games/apex-legends',
+        image: 'https://cdn.akamai.steamstatic.com/steam/apps/1172470/header.jpg'
+      },
+      {
+        id: 'pubg',
+        name: 'PUBG: Battlegrounds',
+        genre: 'battle-royale',
+        genreLabel: 'Battle Royale',
+        rating: '4.5',
+        platforms: ['PC', 'PS5', 'Xbox'],
+        featured: false,
+        desc: 'Parachute onto massive battlegrounds, scavenge realistic weapons and gear, and outlast 99 other players.',
+        url: 'https://pubg.com/',
+        image: 'https://cdn.akamai.steamstatic.com/steam/apps/578080/header.jpg'
+      },
+      {
+        id: 'valorant',
+        name: 'Valorant',
+        genre: 'shooter',
+        genreLabel: 'Tactical Shooter',
+        rating: '4.8',
+        platforms: ['PC', 'PS5', 'Xbox Series X|S'],
+        featured: true,
+        desc: 'Blend razor-sharp 5v5 gunplay with unique Agent tactical abilities to plant or defuse the Spike.',
+        url: 'https://playvalorant.com/',
+        image: 'https://upload.wikimedia.org/wikipedia/en/b/ba/Valorant_cover.jpg',
+        fallbackImage: 'https://images.contentstack.io/v3/assets/bltb6530b271fddd0b1/blt3f072336e3f3ade4/63096d7be4a8c30e088e7720/Valorant_2022_E5A2_PlayVALORANT_ContentStackThumbnail_1200x625_MB01.png'
+      },
+      {
+        id: 'lol',
+        name: 'League of Legends',
+        genre: 'sports-party',
+        genreLabel: 'MOBA',
+        rating: '4.7',
+        platforms: ['PC', 'macOS'],
+        featured: false,
+        desc: 'Choose from over 160 Champions, control lanes, secure Baron Nashor, and destroy the enemy Nexus.',
+        url: 'https://www.leagueoflegends.com/',
+        image: createBespokeGameArt({
+          title: 'League of Legends',
+          subtitle: '5v5 Strategic MOBA Arena',
+          c1: '#0e7490', c2: '#1e1b4b', c3: '#b45309',
+          emblem: '⚔️'
+        })
+      },
+      {
+        id: 'rocket-league',
+        name: 'Rocket League',
+        genre: 'sports-party',
+        genreLabel: 'Sports / Racing',
+        rating: '4.8',
+        platforms: ['PC', 'PS5', 'Xbox', 'Switch'],
+        featured: false,
+        desc: 'High-powered hybrid of arcade-style soccer and vehicular mayhem with aerial boosts and ranked leagues.',
+        url: 'https://www.rocketleague.com/',
+        image: 'https://cdn.akamai.steamstatic.com/steam/apps/252950/header.jpg'
+      },
+      {
+        id: 'fc26',
+        name: 'EA SPORTS FC 26',
+        genre: 'sports-party',
+        genreLabel: 'Sports',
+        rating: '4.6',
+        platforms: ['PC', 'PS5', 'Xbox Series X|S', 'Switch'],
+        featured: false,
+        desc: 'Build your Ultimate Team, manage your club in Career Mode, and take to the world’s biggest football stadiums.',
+        url: 'https://www.ea.com/games/ea-sports-fc',
+        image: createBespokeGameArt({
+          title: 'EA SPORTS FC 26',
+          subtitle: 'The World’s Game • Ultimate Team',
+          c1: '#065f46', c2: '#0f172a', c3: '#10b981',
+          emblem: '⚽'
+        })
+      },
+      {
+        id: 'overwatch2',
+        name: 'Overwatch 2',
+        genre: 'shooter',
+        genreLabel: 'Hero Shooter',
+        rating: '4.5',
+        platforms: ['PC', 'PS5', 'Xbox', 'Switch'],
+        featured: false,
+        desc: 'Team up in vibrant 5v5 hero-based objective battles featuring Tanks, Damage, and Support heroes.',
+        url: 'https://overwatch.blizzard.com/',
+        image: 'https://cdn.akamai.steamstatic.com/steam/apps/2357570/header.jpg'
+      },
+      {
+        id: 'gta-online',
+        name: 'Grand Theft Auto Online',
+        genre: 'open-world',
+        genreLabel: 'Open World / Online',
+        rating: '4.8',
+        platforms: ['PC', 'PS5', 'Xbox Series X|S'],
+        featured: false,
+        desc: 'Rise through the criminal ranks of Los Santos with cooperative heists, stunt races, and criminal enterprises.',
+        url: 'https://www.rockstargames.com/gta-online',
+        image: createBespokeGameArt({
+          title: 'GTA Online',
+          subtitle: 'Los Santos • Heists • Multiplayer',
+          c1: '#14532d', c2: '#111827', c3: '#7e22ce',
+          emblem: '🏎️'
+        })
+      },
+      {
+        id: 'sims4',
+        name: 'The Sims 4',
+        genre: 'sandbox',
+        genreLabel: 'Life Simulation',
+        rating: '4.7',
+        platforms: ['PC', 'macOS', 'PS5', 'Xbox'],
+        featured: false,
+        desc: 'Unleash your imagination to create unique Sims, design dream homes, and guide their careers and relationships.',
+        url: 'https://www.ea.com/games/the-sims/the-sims-4',
+        image: 'https://cdn.akamai.steamstatic.com/steam/apps/1222670/header.jpg'
+      },
+      {
+        id: 'among-us',
+        name: 'Among Us',
+        genre: 'sports-party',
+        genreLabel: 'Party / Deduction',
+        rating: '4.7',
+        platforms: ['PC', 'PS5', 'Xbox', 'Switch', 'Mobile'],
+        featured: false,
+        desc: 'Complete spaceship tasks with your crewmates—but watch out for the Impostors sabotaging the ship!',
+        url: 'https://www.innersloth.com/games/among-us/',
+        image: 'https://cdn.akamai.steamstatic.com/steam/apps/945360/header.jpg'
+      },
+      {
+        id: 'fall-guys',
+        name: 'Fall Guys',
+        genre: 'sports-party',
+        genreLabel: 'Party Platformer',
+        rating: '4.6',
+        platforms: ['PC', 'PS5', 'Xbox', 'Switch'],
+        featured: false,
+        desc: 'Stumble through chaotic, colourful obstacle courses against dozens of players until only one Bean claims the Crown.',
+        url: 'https://www.fallguys.com/',
+        image: 'https://cdn.akamai.steamstatic.com/steam/apps/1097150/header.jpg'
+      },
+      {
+        id: 'genshin',
+        name: 'Genshin Impact',
+        genre: 'rpg',
+        genreLabel: 'Action RPG',
+        rating: '4.8',
+        platforms: ['PC', 'PS5', 'Xbox Series X|S', 'Mobile'],
+        featured: false,
+        desc: 'Journey across the elemental fantasy world of Teyvat, trigger elemental combos, and uncover ancient mysteries.',
+        url: 'https://genshin.hoyoverse.com/',
+        image: createBespokeGameArt({
+          title: 'Genshin Impact',
+          subtitle: 'Open-World Elemental Action RPG',
+          c1: '#0284c7', c2: '#4f46e5', c3: '#0d9488',
+          emblem: '✨'
+        })
+      },
+      {
+        id: 'hsr',
+        name: 'Honkai: Star Rail',
+        genre: 'rpg',
+        genreLabel: 'Turn-Based RPG',
+        rating: '4.8',
+        platforms: ['PC', 'PS5', 'Mobile'],
+        featured: false,
+        desc: 'Board the Astral Express and explore cosmic worlds in a cinematic space-fantasy tactical RPG.',
+        url: 'https://hsr.hoyoverse.com/',
+        image: createBespokeGameArt({
+          title: 'Honkai: Star Rail',
+          subtitle: 'Space Fantasy Turn-Based RPG',
+          c1: '#312e81', c2: '#6d28d9', c3: '#0369a1',
+          emblem: '🚂'
+        })
+      },
+      {
+        id: 'elden-ring',
+        name: 'Elden Ring',
+        genre: 'rpg',
+        genreLabel: 'Action RPG',
+        rating: '4.9',
+        platforms: ['PC', 'PS5', 'Xbox Series X|S'],
+        featured: true,
+        desc: 'Rise, Tarnished, and traverse the Lands Between in FromSoftware’s Game of the Year dark-fantasy action RPG.',
+        url: 'https://store.steampowered.com/app/1245620/',
+        image: 'https://cdn.akamai.steamstatic.com/steam/apps/1245620/header.jpg'
+      },
+      {
+        id: 'cyberpunk',
+        name: 'Cyberpunk 2077',
+        genre: 'rpg',
+        genreLabel: 'Open-World RPG',
+        rating: '4.8',
+        platforms: ['PC', 'PS5', 'Xbox Series X|S'],
+        featured: false,
+        desc: 'Become V, a cyber-enhanced mercenary fighting for survival and glory in the neon-drenched megalopolis of Night City.',
+        url: 'https://store.steampowered.com/app/1091500/',
+        image: 'https://cdn.akamai.steamstatic.com/steam/apps/1091500/header.jpg'
+      },
+      {
+        id: 'bg3',
+        name: "Baldur's Gate 3",
+        genre: 'rpg',
+        genreLabel: 'Role-Playing',
+        rating: '4.9',
+        platforms: ['PC', 'PS5', 'Xbox Series X|S', 'macOS'],
+        featured: false,
+        desc: 'Gather your party and return to the Forgotten Realms in a tale of fellowship, betrayal, and deep tactical D&D combat.',
+        url: 'https://store.steampowered.com/app/1086940/',
+        image: 'https://cdn.akamai.steamstatic.com/steam/apps/1086940/header.jpg'
+      },
+      {
+        id: 'stardew',
+        name: 'Stardew Valley',
+        genre: 'sandbox',
+        genreLabel: 'Farming / Sim',
+        rating: '4.9',
+        platforms: ['PC', 'PS5', 'Xbox', 'Switch', 'Mobile'],
+        featured: false,
+        desc: 'Turn overgrown fields into a thriving farm, befriend Pelican Town residents, and explore mysterious caverns.',
+        url: 'https://store.steampowered.com/app/413150/',
+        image: 'https://cdn.akamai.steamstatic.com/steam/apps/413150/header.jpg'
+      },
+      {
+        id: 'terraria',
+        name: 'Terraria',
+        genre: 'sandbox',
+        genreLabel: 'Sandbox / Adventure',
+        rating: '4.9',
+        platforms: ['PC', 'PS5', 'Xbox', 'Switch', 'Mobile'],
+        featured: false,
+        desc: 'Dig, fight, explore, and build! Nothing is impossible in this action-packed 2D sandbox adventure.',
+        url: 'https://store.steampowered.com/app/105600/',
+        image: 'https://cdn.akamai.steamstatic.com/steam/apps/105600/header.jpg'
+      },
+      {
+        id: 'r6',
+        name: 'Rainbow Six Siege',
+        genre: 'shooter',
+        genreLabel: 'Tactical Shooter',
+        rating: '4.6',
+        platforms: ['PC', 'PS5', 'Xbox Series X|S'],
+        featured: false,
+        desc: 'Master environmental destruction and specialized Operator gadgets in intense 5v5 close-quarters tactical sieges.',
+        url: 'https://www.ubisoft.com/game/rainbow-six/siege',
+        image: 'https://cdn.akamai.steamstatic.com/steam/apps/359550/header.jpg'
+      },
+      {
+        id: 'dota2',
+        name: 'Dota 2',
+        genre: 'sports-party',
+        genreLabel: 'MOBA',
+        rating: '4.7',
+        platforms: ['PC', 'SteamOS'],
+        featured: false,
+        desc: 'Every day, millions of players worldwide enter battle as one of over a hundred Dota heroes in deep 5v5 strategy.',
+        url: 'https://www.dota2.com/',
+        image: 'https://cdn.akamai.steamstatic.com/steam/apps/570/header.jpg'
+      },
+      {
+        id: 'fh5',
+        name: 'Forza Horizon 5',
+        genre: 'open-world',
+        genreLabel: 'Racing',
+        rating: '4.8',
+        platforms: ['PC', 'Xbox Series X|S', 'PS5'],
+        featured: false,
+        desc: 'Lead breathtaking expeditions across the vibrant, ever-evolving open-world landscapes of Mexico in hundreds of cars.',
+        url: 'https://store.steampowered.com/app/1551360/',
+        image: 'https://cdn.akamai.steamstatic.com/steam/apps/1551360/header.jpg'
+      },
+      {
+        id: 'rdr2',
+        name: 'Red Dead Redemption 2',
+        genre: 'open-world',
+        genreLabel: 'Open World',
+        rating: '4.9',
+        platforms: ['PC', 'PS5', 'Xbox'],
+        featured: false,
+        desc: 'An epic tale of honor and loyalty at the dawn of the modern age across America’s unforgiving heartland.',
+        url: 'https://store.steampowered.com/app/1174180/',
+        image: 'https://cdn.akamai.steamstatic.com/steam/apps/1174180/header.jpg'
+      },
+      {
+        id: 'helldivers2',
+        name: 'Helldivers 2',
+        genre: 'shooter',
+        genreLabel: 'Co-op Shooter',
+        rating: '4.8',
+        platforms: ['PC', 'PS5'],
+        featured: false,
+        desc: 'Enlist in the Helldivers and join up to three friends in chaotic, cinematic third-person co-op planetary defense.',
+        url: 'https://store.steampowered.com/app/553850/',
+        image: 'https://cdn.akamai.steamstatic.com/steam/apps/553850/header.jpg'
+      },
+      {
+        id: 'marvel-rivals',
+        name: 'Marvel Rivals',
+        genre: 'shooter',
+        genreLabel: 'Hero Shooter',
+        rating: '4.8',
+        platforms: ['PC', 'PS5', 'Xbox Series X|S'],
+        featured: true,
+        desc: 'Assemble an all-star Marvel squad, unleash Team-Up synergies, and battle across destructible Marvel Multiverse arenas.',
+        url: 'https://www.marvelrivals.com/',
+        image: 'https://cdn.akamai.steamstatic.com/steam/apps/2767030/header.jpg'
+      }
+    ];
+
+    /* ==========================================================================
+       3. HERO SPOTLIGHT & NEWS DATA
+       ========================================================================== */
+    const SPOTLIGHTS = [
+      {
+        tab: '🌌 GameVerse Hub',
+        badge: '⚡ Season 2026 Live • Next-Gen Portal',
+        titleHtml: 'ENTER THE <span class="highlight">GAMEVERSE</span>',
+        desc: 'Discover 30 legendary titles with exact game artwork, instant genre filtering, quick-view specs, and personal wishlist sync.',
+        ctaText: 'EXPLORE 30 GAMES →',
+        action: () => goTo('browse'),
+        bg: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1400'
+      },
+      {
+        tab: '🦸 Marvel Rivals',
+        badge: '🔥 Trending Hero Shooter',
+        titleHtml: 'ASSEMBLE IN <span class="highlight">MARVEL RIVALS</span>',
+        desc: 'Team up as iconic Super Heroes and Super Villains in fast-paced 6v6 destructible arenas with dynamic Team-Up abilities.',
+        ctaText: 'VIEW MARVEL RIVALS →',
+        action: () => openGameModal('marvel-rivals'),
+        bg: 'https://cdn.akamai.steamstatic.com/steam/apps/2767030/header.jpg'
+      },
+      {
+        tab: '⚔️ Elden Ring',
+        badge: '🏆 Game of the Year RPG',
+        titleHtml: 'CONQUER <span class="highlight">ELDEN RING</span>',
+        desc: 'Journey across the Lands Between, uncover hidden dungeons, and forge your own legend in an unforgettable dark fantasy world.',
+        ctaText: 'VIEW ELDEN RING →',
+        action: () => openGameModal('elden-ring'),
+        bg: 'https://cdn.akamai.steamstatic.com/steam/apps/1245620/header.jpg'
+      },
+      {
+        tab: '🔫 Counter-Strike 2',
+        badge: '🎯 Global Esports Standard',
+        titleHtml: 'DOMINATE IN <span class="highlight">COUNTER-STRIKE 2</span>',
+        desc: 'Experience next-level tactical 5v5 rounds powered by Source 2 physics, dynamic smoke grenades, and premier ranked play.',
+        ctaText: 'VIEW COUNTER-STRIKE 2 →',
+        action: () => openGameModal('cs2'),
+        bg: 'https://cdn.akamai.steamstatic.com/steam/apps/730/header.jpg'
+      }
+    ];
+
+    const NEWS_ARTICLES = [
+      {
+        id: 'news-1',
+        tag: 'Esports Finals',
+        title: 'GameVerse 2026 Invitational: Global Brackets Announced',
+        date: 'December 2026 • GameVerse Editorial',
+        summary: 'Top squads from North America, Europe, and Asia prepare to clash across Counter-Strike 2, Valorant, and Rocket League.',
+        body: 'The 2026 GameVerse Invitational brings together 32 elite teams competing across three flagship esports titles. Group stage matches kick off this weekend with live community watch parties, interactive bracket predictions, and exclusive profile badges for participants.',
+        image: 'https://cdn.akamai.steamstatic.com/steam/apps/730/header.jpg'
+      },
+      {
+        id: 'news-2',
+        tag: 'Hero Shooters',
+        title: 'Marvel Rivals & Overwatch 2 Kick Off Winter Seasons',
+        date: 'December 2026 • Patch Watch',
+        summary: 'New playable heroes, festive arena transformations, and fresh Team-Up combos arrive this month.',
+        body: 'Hero shooter fans have plenty to celebrate this season as both Marvel Rivals and Overwatch 2 roll out major winter content updates. Expect new limited-time arcade modes, balance adjustments for competitive queues, and unlockable seasonal cosmetics.',
+        image: 'https://cdn.akamai.steamstatic.com/steam/apps/2767030/header.jpg'
+      },
+      {
+        id: 'news-3',
+        tag: 'Open World',
+        title: 'Why Open-World RPGs Are Having Their Biggest Year Yet',
+        date: 'December 2026 • Feature Story',
+        summary: 'From Elden Ring and Cyberpunk 2077 to Red Dead Redemption 2, players are spending record hours exploring.',
+        body: 'Player engagement across sprawling open-world titles continues to break records. Whether crafting builds in Elden Ring, cruising Night City in Cyberpunk 2077, or exploring Mexico in Forza Horizon 5, players are gravitating toward worlds that reward curiosity and freedom.',
+        image: 'https://cdn.akamai.steamstatic.com/steam/apps/1091500/header.jpg'
+      }
+    ];
+
+    /* ==========================================================================
+       4. APPLICATION STATE
+       ========================================================================== */
+    let currentGenre = 'all';
+    let selectedAvatar = '🎮';
+    let currentSpotlightIdx = 0;
+    let favorites = JSON.parse(localStorage.getItem('gameverseFavorites') || '[]');
+
+    /* ==========================================================================
+       5. IMAGE FALLBACK & TOAST NOTIFICATIONS
+       ========================================================================== */
+    function handleImgError(img, title, fallbackUrl) {
+      if (fallbackUrl && !img.dataset.triedFallback) {
+        img.dataset.triedFallback = 'true';
+        img.src = fallbackUrl;
+        return;
+      }
+      img.onerror = null;
+      img.src = createBespokeGameArt({
+        title: title,
+        subtitle: 'GameVerse Official Portal',
+        c1: '#312e81', c2: '#0f172a', c3: '#0e7490',
+        emblem: '🎮'
+      });
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateX(24px)';
+        toast.style.transition = 'all 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    /* ==========================================================================
+       6. NAVIGATION & MOBILE MENU
+       ========================================================================== */
+    function toggleMobileMenu() {
+      document.getElementById('mainNav').classList.toggle('open');
+    }
+
+    function showPage(page, button) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById(page);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      if (button) {
+        button.classList.add('active');
+      } else {
+        const matched = document.querySelector(`nav button[data-page="${page}"]`);
+        if (matched) matched.classList.add('active');
+      }
+
+      document.getElementById('mainNav').classList.remove('open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goTo(page) {
+      showPage(page, null);
+    }
+
+    function openFavoritesView() {
+      goTo('browse');
+      const favPill = document.querySelector('#genreFilters .pill-btn[data-genre="favorites"]');
+      setGenreFilter('favorites', favPill);
+    }
+
+    function jumpToGenre(genre) {
+      goTo('browse');
+      const pill = document.querySelector(`#genreFilters .pill-btn[data-genre="${genre}"]`);
+      setGenreFilter(genre, pill);
+    }
+
+    window.addEventListener('scroll', () => {
+      const header = document.getElementById('mainHeader');
+      header.classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    /* ==========================================================================
+       7. HERO SPOTLIGHT CAROUSEL
+       ========================================================================== */
+    function renderSpotlight(idx) {
+      currentSpotlightIdx = idx;
+      const item = SPOTLIGHTS[idx];
+      document.getElementById('heroBgLayer').style.backgroundImage = `url('${item.bg}')`;
+      document.getElementById('heroBadge').textContent = item.badge;
+      document.getElementById('heroTitle').innerHTML = item.titleHtml;
+      document.getElementById('heroDesc').textContent = item.desc;
+
+      const btn = document.getElementById('heroPrimaryBtn');
+      btn.textContent = item.ctaText;
+      btn.onclick = item.action;
+
+      document.querySelectorAll('.spotlight-tab').forEach((tab, i) => {
+        tab.classList.toggle('active', i === idx);
+      });
+    }
+
+    function initSpotlight() {
+      const tabsContainer = document.getElementById('spotlightTabs');
+      tabsContainer.innerHTML = SPOTLIGHTS.map((s, idx) => `
+        <button class="spotlight-tab ${idx === 0 ? 'active' : ''}" onclick="renderSpotlight(${idx})">
+          ${s.tab}
+        </button>
+      `).join('');
+      renderSpotlight(0);
+    }
+
+    /* ==========================================================================
+       8. RENDER GAME CARDS (BROWSE & FEATURED)
+       ========================================================================== */
+    function buildGameCardHTML(game) {
+      const isFav = favorites.some(f => f.id === game.id);
+      const platformsHTML = game.platforms.slice(0, 3).map(p => `<span class="plat-chip">${p}</span>`).join('');
+
+      return `
+        <article class="card game" onclick="openGameModal('${game.id}')">
+          <div class="card-media">
+            <span class="genre-tag">${game.genreLabel}</span>
+            <span class="rating-pill">★ ${game.rating}</span>
+            <button class="fav-btn ${isFav ? 'active' : ''}"
+                    onclick="event.stopPropagation(); toggleFavorite('${game.id}')"
+                    aria-label="Favorite ${game.name}">
+              ${isFav ? '♥' : '♡'}
+            </button>
+            <img src="${game.image}" alt="${game.name} official artwork" loading="lazy"
+                 onerror="handleImgError(this, '${game.name.replace(/'/g, "\\'")}', '${game.fallbackImage || ''}')" />
+          </div>
+          <div class="card-content">
+            <div class="card-title-row">
+              <h3>${game.name}</h3>
+            </div>
+            <div class="platform-tags">${platformsHTML}</div>
+            <p>${game.desc}</p>
+            <div class="card-footer">
+              <a class="btn" href="${game.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">
+                Official Page ↗
+              </a>
+              <button class="info-icon-btn" title="Quick View Details" onclick="event.stopPropagation(); openGameModal('${game.id}')">
+                ⓘ
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderFeaturedGames() {
+      const featured = GAMES_CATALOG.filter(g => g.featured).slice(0, 6);
+      document.getElementById('featuredGamesGrid').innerHTML = featured.map(buildGameCardHTML).join('');
+    }
+
+    function setGenreFilter(genre, btn) {
+      currentGenre = genre;
+      document.querySelectorAll('#genreFilters .pill-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderGamesGrid();
+    }
+
+    function renderGamesGrid() {
+      const query = (document.getElementById('search')?.value || '').toLowerCase().trim();
+      const sortMode = document.getElementById('sortSelect')?.value || 'featured';
+
+      let list = GAMES_CATALOG.filter(game => {
+        const matchesSearch =
+          !query ||
+          game.name.toLowerCase().includes(query) ||
+          game.genreLabel.toLowerCase().includes(query) ||
+          game.platforms.some(p => p.toLowerCase().includes(query));
+
+        const matchesGenre =
+          currentGenre === 'all' ||
+          (currentGenre === 'favorites'
+            ? favorites.some(f => f.id === game.id)
+            : game.genre === currentGenre);
+
+        return matchesSearch && matchesGenre;
+      });
+
+      if (sortMode === 'az') {
+        list.sort((a, b) => a.name.localeCompare(b.name));
+      } else if (sortMode === 'za') {
+        list.sort((a, b) => b.name.localeCompare(a.name));
+      } else if (sortMode === 'rating') {
+        list.sort((a, b) => parseFloat(b.rating) - parseFloat(a.rating));
+      } else if (sortMode === 'favorites') {
+        list.sort((a, b) => {
+          const aFav = favorites.some(f => f.id === a.id) ? 1 : 0;
+          const bFav = favorites.some(f => f.id === b.id) ? 1 : 0;
+          return bFav - aFav;
+        });
+      }
+
+      const grid = document.getElementById('gameList');
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="card" style="grid-column: 1 / -1; padding: 36px; text-align: center;">
+            <h3>No matching games found</h3>
+            <p style="margin: 8px auto 16px;">Try clearing your search or switching back to "All Games".</p>
+            <button class="btn" style="margin: 0 auto;" onclick="resetBrowseFilters()">Reset Filters</button>
+          </div>
+        `;
+      } else {
+        grid.innerHTML = list.map(buildGameCardHTML).join('');
+      }
+
+      document.getElementById('gameCount').textContent = `${list.length} ${list.length === 1 ? 'game' : 'games'} shown`;
+    }
+
+    function resetBrowseFilters() {
+      document.getElementById('search').value = '';
+      const allBtn = document.querySelector('#genreFilters .pill-btn[data-genre="all"]');
+      setGenreFilter('all', allBtn);
+    }
+
+    /* ==========================================================================
+       9. FAVORITES SYSTEM
+       ========================================================================== */
+    function toggleFavorite(id) {
+      const game = GAMES_CATALOG.find(g => g.id === id);
+      if (!game) return;
+
+      const idx = favorites.findIndex(item => item.id === id);
+      if (idx > -1) {
+        favorites.splice(idx, 1);
+        showToast(`Removed ${game.name} from favorites`);
+      } else {
+        favorites.push({ id: game.id, title: game.name });
+        showToast(`❤️ Saved ${game.name} to favorites!`);
+      }
+
+      localStorage.setItem('gameverseFavorites', JSON.stringify(favorites));
+      syncFavoritesUI();
+      renderGamesGrid();
+      renderFeaturedGames();
+    }
+
+    function syncFavoritesUI() {
+      document.getElementById('navFavCount').textContent = favorites.length;
+      document.getElementById('homeFavCount').textContent = `${favorites.length} Saved`;
+      document.getElementById('cardFavCount').textContent = `${favorites.length} GAMES`;
+
+      const profileFavList = document.getElementById('profileFavList');
+      if (favorites.length === 0) {
+        profileFavList.innerHTML = '<span style="color: var(--text-dim); font-size: 0.85rem;">No favorites saved yet. Click ♡ on any game card!</span>';
+      } else {
+        profileFavList.innerHTML = favorites
+          .map(f => `<span onclick="openGameModal('${f.id}')" style="cursor:pointer; background: rgba(139,92,246,0.22); border: 1px solid rgba(196,181,253,0.4); color: #fff; padding: 5px 11px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;">❤️ ${f.title}</span>`)
+          .join('');
+      }
+    }
+
+    /* ==========================================================================
+       10. QUICK-VIEW GAME MODAL & NEWS READER MODAL
+       ========================================================================== */
+    function openGameModal(id) {
+      const game = GAMES_CATALOG.find(g => g.id === id);
+      if (!game) return;
+
+      const img = document.getElementById('modalGameImg');
+      delete img.dataset.triedFallback;
+      img.src = game.image;
+      img.alt = game.name;
+      img.onerror = () => handleImgError(img, game.name, game.fallbackImage || '');
+
+      document.getElementById('modalGameGenre').textContent = game.genreLabel;
+      document.getElementById('modalGameRating').textContent = `★ ${game.rating} / 5.0`;
+      document.getElementById('modalGameTitle').textContent = game.name;
+      document.getElementById('modalGamePlatforms').innerHTML = game.platforms
+        .map(p => `<span class="plat-chip">${p}</span>`)
+        .join('');
+      document.getElementById('modalGameDesc').textContent = game.desc;
+      document.getElementById('modalGameLink').href = game.url;
+
+      const isFav = favorites.some(f => f.id === game.id);
+      const favBtn = document.getElementById('modalFavBtn');
+      favBtn.textContent = isFav ? '♥ Saved in Favorites' : '♡ Save to Favorites';
+      favBtn.onclick = () => {
+        toggleFavorite(game.id);
+        const updatedFav = favorites.some(f => f.id === game.id);
+        favBtn.textContent = updatedFav ? '♥ Saved in Favorites' : '♡ Save to Favorites';
+      };
+
+      document.getElementById('gameModal').classList.add('open');
+    }
+
+    function renderNews() {
+      document.getElementById('newsGrid').innerHTML = NEWS_ARTICLES.map(article => `
+        <article class="card">
+          <div class="card-media">
+            <span class="genre-tag">${article.tag}</span>
+            <img src="${article.image}" alt="${article.title}" loading="lazy" />
+          </div>
+          <div class="card-content">
+            <span style="font-size: 0.78rem; color: var(--accent-bright); margin-bottom: 6px;">${article.date}</span>
+            <h3>${article.title}</h3>
+            <p>${article.summary}</p>
+            <div class="card-footer">
+              <button class="btn btn-secondary" onclick="openNewsModal('${article.id}')">Read Full Story →</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openNewsModal(id) {
+      const article = NEWS_ARTICLES.find(a => a.id === id);
+      if (!article) return;
+      document.getElementById('modalNewsImg').src = article.image;
+      document.getElementById('modalNewsTag').textContent = article.tag;
+      document.getElementById('modalNewsTitle').textContent = article.title;
+      document.getElementById('modalNewsDate').textContent = article.date;
+      document.getElementById('modalNewsBody').textContent = article.body;
+      document.getElementById('newsModal').classList.add('open');
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.remove('open');
+    }
+
+    function closeModalOnBackdrop(event, modalId) {
+      if (event.target.id === modalId) {
+        closeModal(modalId);
+      }
+    }
+
+    /* ==========================================================================
+       11. STORE FILTER, FAQ ACCORDION & PROFILE
+       ========================================================================== */
+    function filterStore(category, btn) {
+      document.querySelectorAll('#storeFilters .pill-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      document.querySelectorAll('.store-item').forEach(item => {
+        const match = category === 'all' || item.dataset.cat === category;
+        item.style.display = match ? 'flex' : 'none';
+      });
+    }
+
+    function toggleFaq(btn) {
+      btn.parentElement.classList.toggle('open');
+    }
+
+    function selectAvatar(emoji, el) {
+      selectedAvatar = emoji;
+      document.querySelectorAll('.avatar-option').forEach(opt => opt.classList.remove('selected'));
+      if (el) el.classList.add('selected');
+      document.getElementById('cardAvatar').textContent = emoji;
+    }
+
+    function saveProfile() {
+      const name = document.getElementById('username').value.trim();
+      const playstyle = document.getElementById('favGenreSelect').value;
+      const bio = document.getElementById('gamerBio').value.trim() || 'Ready for the next match.';
+
+      if (!name) {
+        document.getElementById('profileMessage').textContent = 'Please enter a gamer name!';
+        return;
+      }
+
+      const profileData = { name, avatar: selectedAvatar, playstyle, bio };
+      localStorage.setItem('gameverseProfile', JSON.stringify(profileData));
+      localStorage.setItem('gameverseUsername', name);
+
+      applyProfileUI(profileData);
+      document.getElementById('profileMessage').textContent = `Profile updated! Welcome to GameVerse, ${name}! 🎮`;
+      showToast(`🎮 Gamer Pass saved for ${name}!`);
+    }
+
+    function applyProfileUI(data) {
+      document.getElementById('username').value = data.name;
+      document.getElementById('navGamerName').textContent = `${data.avatar} ${data.name}`;
+      document.getElementById('cardUsername').textContent = data.name;
+      document.getElementById('cardAvatar').textContent = data.avatar;
+      document.getElementById('cardPlaystyle').textContent = data.playstyle;
+      document.getElementById('cardBio').textContent = data.bio || 'Ready for the next match.';
+      document.getElementById('gamerBio').value = data.bio || '';
+      document.getElementById('favGenreSelect').value = data.playstyle;
+
+      selectedAvatar = data.avatar;
+      document.querySelectorAll('.avatar-option').forEach(opt => {
+        opt.classList.toggle('selected', opt.dataset.avatar === data.avatar);
+      });
+    }
+
+    function loadProfile() {
+      const savedJson = localStorage.getItem('gameverseProfile');
+      const legacyName = localStorage.getItem('gameverseUsername');
+
+      if (savedJson) {
+        try {
+          applyProfileUI(JSON.parse(savedJson));
+        } catch (e) {
+          console.error(e);
+        }
+      } else if (legacyName) {
+        applyProfileUI({
+          name: legacyName,
+          avatar: '🎮',
+          playstyle: 'Battle Royale & Shooters',
+          bio: 'Ready for the next match.'
+        });
+      }
+    }
+
+    function sendMessage(event) {
+      event.preventDefault();
+      document.getElementById('supportMessage').textContent =
+        '✅ Thank you! Your message has been received by the GameVerse team.';
+      showToast('📨 Support ticket submitted!');
+      event.target.reset();
+    }
+
+    /* ==========================================================================
+       12. INITIALIZATION
+       ========================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      initSpotlight();
+      renderFeaturedGames();
+      renderGamesGrid();
+      renderNews();
+      loadProfile();
+      syncFavoritesUI();
+    });
+  </script>
+</body>
+</html>
